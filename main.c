@@ -1,31 +1,34 @@
 #include <stdio.h>
 
-int fibo(int n);
+int fibo(int n)
+{
+    int a = 1, b = 1, c;
+    int i;
+
+    if (n == 1 || n == 2) {
+        return 1;
+    }
+
+    for (i = 3; i <= n; i++) {
+        c = a + b;
+        a = b;
+        b = c;
+    }
+
+    return b;
+}
 
 int main(void)
 {
     int n;
-    int ans;
-    scanf("%d", &n);
-    if (n < 1 || n >= 30)
-    {
-        printf("NG");
-        return 0;
-    }
-    ans = fibo(n);
-    printf("%d", ans);
-    return 0;
-}
 
-int fibo(int n)
-{
-    if (n == 1)
-    {
-        return 0;
+    scanf("%d", &n);
+
+    if (n < 1 || n > 30) {
+        printf("NG");
+    } else {
+        printf("%d", fibo(n));
     }
-    if (n == 2)
-    {
-        return 1;
-    }
-    return fibo(n - 1) + fibo(n - 2);
+
+    return 0;
 }
